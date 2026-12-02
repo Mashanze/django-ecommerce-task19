@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Store</title>
+</head>
+<body>
+    <main>
+        <h1>Edit {{ store.name }}</h1>
+
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="name">Store Name:</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ store.name }}"
+                maxlength="100"
+                required
+            >
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description">{{ store.description }}</textarea>
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+        <p><a href="{% url 'eCommerce:welcome' %}">Cancel</a></p>
+    </main>
+</body>
+</html>

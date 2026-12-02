@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Shopping Cart</title>
+</head>
+<body>
+    <main>
+        <h1>Your Shopping Cart</h1>
+
+        {% if cart %}
+            <table border="1" cellpadding="10" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>${{ item.product.price }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>${{ item.subtotal }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <form action="{% url 'eCommerce:checkout' %}" method="get">
+                <button type="submit">Proceed to Checkout</button>
+            </form>
+        {% else %}
+            <p>Your cart is currently empty.</p>
+        {% endif %}
+
+        <p><a href="{% url 'eCommerce:welcome' %}">Back to Home</a></p>
+    </main>
+</body>
+</html>

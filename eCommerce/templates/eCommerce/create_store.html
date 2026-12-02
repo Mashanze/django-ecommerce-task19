@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Store</title>
+</head>
+<body>
+    <main>
+        <h1>Create a Store</h1>
+
+        {% if error %}
+            <p>{{ error }}</p>
+        {% endif %}
+
+        {% if error %}
+            <p role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="name">Store Name:</label>
+            <input type="text" id="name" name="name" maxlength="100" required>
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description"></textarea>
+
+            <button type="submit">Create Store</button>
+        </form>
+
+        <p><a href="{% url 'eCommerce:welcome' %}">Cancel</a></p>
+    </main>
+</body>
+</html>

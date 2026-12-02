@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout Successful</title>
+</head>
+<body>
+    <main>
+        <h1>Order Successful!</h1>
+        <p>
+            Thank you for your purchase.
+            Your total was <strong>${{ total }}</strong>.
+        </p>
+        <p>Your order has been recorded successfully.</p>
+        <p>
+            If an email address was registered, an invoice was
+            generated. During development, email content is printed
+            in the server console.
+        </p>
+        <p><a href="{% url 'eCommerce:welcome' %}">Return to Store</a></p>
+    </main>
+</body>
+</html>

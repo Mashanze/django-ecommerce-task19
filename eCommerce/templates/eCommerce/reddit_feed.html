@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reddit Feed</title>
+</head>
+<body>
+    <h1>Latest Posts from r/Python</h1>
+    <ul>
+        {% for post in posts %}
+            <li>
+                <h2><a href="{{ post.permalink }}" target="_blank">{{ post.title }}</a></h2>
+                <p>Posted by: u/{{ post.author }}</p>
+            </li>
+        {% empty %}
+            <li>No posts found or failed to fetch from Reddit.</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{% url 'eCommerce:welcome' %}">Back to Home</a></p>
+</body>
+</html>

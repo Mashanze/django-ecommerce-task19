@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ product.name }}</title>
+</head>
+<body>
+    <main>
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.description }}</p>
+        <p>Price: ${{ product.price }}</p>
+        <p>Available stock: {{ product.stock }}</p>
+
+        <form action="{% url 'eCommerce:add_to_cart' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="item_id" value="{{ product.id }}">
+            <label for="quantity">Quantity:</label>
+            <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                value="1"
+                min="1"
+                required
+            >
+            <button type="submit">Add to Cart</button>
+        </form>
+
+        <h2>Customer Reviews</h2>
+        {% for review in reviews %}
+            <article>
+                <p>Rating: {{ review.rating }}/5</p>
+                <p>{{ review.comment }}</p>
+                {% if review.is_verified %}
+                    <p>Verified purchase</p>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p>No reviews yet.</p>
+        {% endfor %}
+
+        {% if user.is_authenticated %}
+            <p>
+                <a href="{% url 'eCommerce:add_product_review' product.id %}">
+                    Write a Review
+                </a>
+            </p>
+        {% else %}
+            <p><a href="{% url 'eCommerce:login' %}">Log in to write a review</a></p>
+        {% endif %}
+
+        <p><a href="{% url 'eCommerce:welcome' %}">Back to Store</a></p>
+    </main>
+</body>
+</html>

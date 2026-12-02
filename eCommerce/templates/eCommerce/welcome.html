@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Catalog</title>
+</head>
+<body>
+    <h1>Welcome to Our Store!</h1>
+
+    {% if user.is_authenticated %}
+        <p>
+            Logged in as: <strong>{{ user.username }}</strong> |
+            <a href="{% url 'eCommerce:cart_page' %}">View Cart</a> |
+            <a href="{% url 'eCommerce:reddit_feed' %}">Reddit Feed</a> |
+            <a href="{% url 'eCommerce:logout' %}">Logout</a>
+        </p>
+    {% else %}
+        <p>
+            <a href="{% url 'eCommerce:login' %}">Log In</a> |
+            <a href="{% url 'eCommerce:register' %}">Register</a> |
+            <a href="{% url 'eCommerce:reddit_feed' %}">Reddit Feed</a>
+        </p>
+    {% endif %}
+
+    <hr>
+    <nav aria-label="Catalog navigation">
+        {% if is_vendor %}
+            <a href="{% url 'eCommerce:welcome' %}?catalog=stores">
+                My Stores
+            </a> |
+            <a href="{% url 'eCommerce:welcome' %}?catalog=products">
+                My Products
+            </a> |
+            <a href="{% url 'eCommerce:create_product' %}">
+                Create Product
+            </a> |
+            <a href="{% url 'eCommerce:create_store' %}">
+                Create Store
+            </a>
+        {% else %}
+            <a href="{% url 'eCommerce:welcome' %}?catalog=vendors">
+                Vendors
+            </a> |
+            <a href="{% url 'eCommerce:welcome' %}?catalog=stores">
+                Stores
+            </a> |
+            <a href="{% url 'eCommerce:welcome' %}?catalog=products">
+                Products
+            </a>
+        {% endif %}
+    </nav>
+
+    <hr>
+
+    {% if catalog == "vendors" and not is_vendor %}
+        <h2>Vendors</h2>
+        {% if vendors %}
+            <ul>
+                {% for vendor in vendors %}
+                    <li>
+                        <strong>{{ vendor.username }}</strong>
+                        <a href="{% url 'eCommerce:welcome' %}?catalog=stores&amp;vendor={{ vendor.id }}">
+                            View Stores
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No vendors are available yet.</p>
+        {% endif %}
+
+    {% elif catalog == "stores" %}
+        <h2>{% if is_vendor %}My Stores{% else %}Stores{% endif %}</h2>
+        {% if stores %}
+            <ul>
+                {% for store in stores %}
+                    <li>
+                        <strong>{{ store.name }}</strong>
+                        {% if not is_vendor %}
+                            - Vendor: {{ store.vendor.username }}
+                        {% endif %}
+                        <a href="{% url 'eCommerce:welcome' %}?catalog=products&amp;store={{ store.id }}">
+                            View Products
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No stores are available.</p>
+        {% endif %}
+
+    {% else %}
+        <h2>{% if is_vendor %}My Products{% else %}Available Products{% endif %}</h2>
+        {% if products %}
+            <ul>
+                {% for product in products %}
+                    <li>
+                        <strong>{{ product.name }}</strong>
+                        - ${{ product.price }}
+                        {% if product.store %}
+                            - Store: {{ product.store.name }}
+                        {% endif %}
+                        <form action="{% url 'eCommerce:add_to_cart' %}"
+                              method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="item_id"
+                                   value="{{ product.id }}">
+                            <input type="hidden" name="quantity" value="1">
+                            <button type="submit">Add to Cart</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No products are available.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
